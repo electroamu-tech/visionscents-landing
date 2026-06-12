@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisionScents — Luxury Fragrance, Honest Prices</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #b8a98a;
+    --gold-light: #d4c5a9;
+    --dark: #0d0d0d;
+    --dark-2: #1a1a1a;
+    --dark-3: #2a2a2a;
+    --cream: #f5f0e8;
+    --cream-2: #f0e8d8;
+    --gray: #888;
+    --gray-light: #ccc;
+    --white: #ffffff;
+    --font: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--dark);
+    color: var(--cream);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid #222;
+    padding: 0 2.5rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    color: var(--gray);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  .nav-actions {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .nav-actions svg {
+    width: 20px; height: 20px;
+    stroke: var(--gray);
+    fill: none;
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: stroke 0.2s;
+  }
+  .nav-actions svg:hover { stroke: var(--cream); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(184,169,138,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 0.5px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--gray);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 14px 32px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 0.5px solid #444;
+    padding: 14px 32px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  .trust-badges {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.06em;
+  }
+  .trust-badge svg {
+    width: 14px; height: 14px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  /* SECTION COMMON */
+  section { padding: 5rem 2.5rem; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 2.5rem;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+  }
+  .view-all {
+    font-size: 11px;
+    color: var(--gray);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 0.5px solid #333;
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .view-all:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* TRY BEFORE BUY BANNER */
+  .try-banner {
+    background: var(--dark-2);
+    border: 0.5px solid #2a2a2a;
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    border-left: 2px solid var(--gold);
+  }
+  .try-icon {
+    width: 56px; height: 56px;
+    border: 0.5px solid #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .try-icon svg {
+    width: 24px; height: 24px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+  }
+  .try-text h3 {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .try-text p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+  .try-cta { margin-left: auto; flex-shrink: 0; }
+
+  /* PRODUCT GRID */
+  .products-section { background: var(--dark); }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: #1a1a1a;
+    border: 1px solid #1a1a1a;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--dark);
+    cursor: pointer;
+    transition: background 0.2s;
+    overflow: hidden;
+  }
+  .product-card:hover { background: #111; }
+  .product-card:hover .product-img-inner { transform: scale(1.03); }
+
+  .product-img {
+    background: #111;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img-inner {
+    transition: transform 0.4s ease;
+  }
+  .product-img svg {
+    width: 60px; height: 60px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+  .product-tag {
+    position: absolute;
+    top: 12px; left: 12px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 3px 8px;
+    font-weight: 500;
+  }
+  .product-body { padding: 14px 16px 18px; }
+  .product-brand {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .product-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .product-price {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cream);
+  }
+  .product-price-old {
+    font-size: 11px;
+    color: var(--gray);
+    text-decoration: line-through;
+    margin-left: 6px;
+  }
+  .product-wishlist {
+    float: right;
+    margin-top: -2px;
+  }
+  .product-wishlist svg {
+    width: 16px; height: 16px;
+    stroke: #444;
+    fill: none;
+    stroke-width: 1.5;
+    transition: stroke 0.2s;
+  }
+  .product-card:hover .product-wishlist svg { stroke: var(--gold); }
+
+  /* BRANDS */
+  .brands-section { background: var(--dark-2); border-top: 0.5px solid #1a1a1a; border-bottom: 0.5px solid #1a1a1a; }
+
+  .brands-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .brand-chip {
+    border: 0.5px solid #2a2a2a;
+    padding: 8px 20px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--gray);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    background: transparent;
+  }
+  .brand-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* VINTAGE */
+  .vintage-section { background: var(--dark); }
+
+  .vintage-banner {
+    background: var(--dark-2);
+    border: 0.5px solid #2a2a2a;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .vintage-banner h2 {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+  .vintage-banner p {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  .vintage-items { display: flex; flex-direction: column; gap: 12px; }
+  .vintage-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 0.5px solid #222;
+  }
+  .vintage-item:last-child { border-bottom: none; }
+  .vintage-item-name { font-size: 13px; color: var(--cream); }
+  .vintage-item-brand { font-size: 10px; color: var(--gray); margin-top: 2px; letter-spacing: 0.06em; }
+  .vintage-item-price { font-size: 13px; color: var(--gold); }
+
+  /* LOCATION */
+  .location-section { background: var(--dark-2); border-top: 0.5px solid #1a1a1a; }
+  .location-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .location-inner h2 { font-size: 22px; font-weight: 300; color: var(--cream); margin-bottom: 0.5rem; }
+  .location-inner p { font-size: 13px; color: var(--gray); margin-bottom: 1.5rem; }
+  .location-address {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gold);
+    border: 0.5px solid #333;
+    padding: 10px 20px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s;
+  }
+  .location-address svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .location-address:hover { border-color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 0.5px solid #1a1a1a;
+    padding: 3rem 2.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer-brand { font-size: 16px; font-weight: 400; color: var(--cream); letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline { font-size: 12px; color: var(--gray); line-height: 1.5; }
+  .footer-col h4 { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 6px; }
+  .footer-col ul a { font-size: 12px; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--cream); }
+  .footer-bottom {
+    border-top: 0.5px solid #1a1a1a;
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p { font-size: 11px; color: #444; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1.25rem; }
+    .try-banner { flex-direction: column; text-align: center; }
+    .try-cta { margin-left: 0; }
+    .vintage-banner { grid-template-columns: 1fr; gap: 2rem; }
+    footer { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Vision<span>Scents</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Perfume</a></li>
+    <li><a href="#">Cologne</a></li>
+    <li><a href="#">Gift sets</a></li>
+    <li><a href="#">Skincare</a></li>
+    <li><a href="#">Try before you buy</a></li>
+  </ul>
+  <div class="nav-actions">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Free shipping on every order</div>
+  <h1>Luxury fragrance,<br><em>honest prices.</em></h1>
+  <p class="hero-sub">Shop authentic designer perfumes and colognes — up to 70% below retail. 100% guaranteed genuine.</p>
+  <div class="hero-cta">
+    <a href="#products" class="btn-primary">Shop now</a>
+    <a href="#try" class="btn-outline">Try before you buy</a>
+  </div>
+  <div class="trust-badges">
+    <div class="trust-badge">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      100% authentic
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      Free shipping
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      10,000+ happy customers
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Aventura, FL
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCT -->
+<section id="featured" style="background:#080808; padding: 5rem 2.5rem; overflow:hidden;">
+  <div style="max-width:1000px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;">
+
+    <!-- Bottle interactive -->
+    <div style="display:flex; align-items:center; justify-content:center; position:relative; height:420px;">
+      <div id="bottle-glow" style="position:absolute; width:300px; height:300px; background:radial-gradient(circle, rgba(184,169,138,0.12) 0%, transparent 70%); pointer-events:none;"></div>
+      <svg id="featured-bottle" viewBox="0 0 160 260" style="width:220px; cursor:grab; user-select:none; filter:drop-shadow(0 0 40px rgba(184,169,138,0.15)); transition:filter 0.3s;" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cap -->
+        <rect x="58" y="8" width="44" height="28" rx="4" fill="#c8b896"/>
+        <rect x="64" y="4" width="32" height="8" rx="2" fill="#d4c5a9"/>
+        <!-- Neck -->
+        <rect x="66" y="36" width="28" height="22" rx="2" fill="#b8a98a"/>
+        <!-- Shoulder curve -->
+        <path d="M52 58 Q52 70 48 80 L48 200 Q48 220 80 220 Q112 220 112 200 L112 80 Q108 70 108 58 Z" fill="#1a1510"/>
+        <!-- Glass shine left -->
+        <path d="M56 75 Q54 120 55 180" stroke="rgba(184,169,138,0.25)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Glass shine right -->
+        <path d="M95 72 Q98 110 97 175" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Label background -->
+        <rect x="52" y="100" width="56" height="80" rx="2" fill="#0f0c08"/>
+        <rect x="54" y="102" width="52" height="76" rx="1" fill="none" stroke="rgba(184,169,138,0.4)" stroke-width="0.5"/>
+        <!-- Label text lines -->
+        <text x="80" y="126" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="#b8a98a" letter-spacing="2">TOM FORD</text>
+        <line x1="60" y1="130" x2="100" y2="130" stroke="rgba(184,169,138,0.3)" stroke-width="0.5"/>
+        <text x="80" y="148" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#d4c5a9" letter-spacing="1" font-style="italic">Oud Wood</text>
+        <text x="80" y="160" text-anchor="middle" font-family="Helvetica, sans-serif" font-size="5.5" fill="#888" letter-spacing="1.5">EAU DE PARFUM</text>
+        <line x1="60" y1="165" x2="100" y2="165" stroke="rgba(184,169,138,0.3)" stroke-width="0.5"/>
+        <text x="80" y="174" text-anchor="middle" font-family="Helvetica, sans-serif" font-size="5" fill="#666" letter-spacing="1">100 ml · 3.4 fl oz</text>
+        <!-- Bottom -->
+        <ellipse cx="80" cy="218" rx="32" ry="6" fill="#141008" opacity="0.8"/>
+        <!-- Reflection floor -->
+        <ellipse cx="80" cy="230" rx="50" ry="8" fill="rgba(184,169,138,0.04)"/>
+      </svg>
+      <div style="position:absolute; bottom:30px; font-size:10px; color:#444; letter-spacing:0.1em;">drag to rotate</div>
+    </div>
+
+    <!-- Info -->
+    <div>
+      <div style="font-size:10px; letter-spacing:0.2em; color:#b8a98a; text-transform:uppercase; margin-bottom:0.75rem;">Top of the line · Featured</div>
+      <div style="font-size:11px; letter-spacing:0.14em; color:#555; text-transform:uppercase; margin-bottom:0.5rem;">Tom Ford</div>
+      <h2 style="font-size:40px; font-weight:300; color:#f5f0e8; line-height:1.1; margin-bottom:1rem; font-family:Georgia,serif; font-style:italic;">Oud Wood</h2>
+      <p style="font-size:13px; color:#666; line-height:1.7; margin-bottom:1.5rem; max-width:360px;">A revolutionary blend of rare oud wood, sandalwood, and exotic spices. One of the most coveted fragrances in the world — warm, smoky, undeniably luxurious.</p>
+
+      <!-- Notes -->
+      <div style="display:flex; gap:1.5rem; margin-bottom:1.75rem;">
+        <div>
+          <div style="font-size:9px; letter-spacing:0.14em; color:#555; text-transform:uppercase; margin-bottom:4px;">Top</div>
+          <div style="font-size:12px; color:#b8a98a;">Oud · Rosewood</div>
+        </div>
+        <div style="width:0.5px; background:#222;"></div>
+        <div>
+          <div style="font-size:9px; letter-spacing:0.14em; color:#555; text-transform:uppercase; margin-bottom:4px;">Heart</div>
+          <div style="font-size:12px; color:#b8a98a;">Cardamom · Spices</div>
+        </div>
+        <div style="width:0.5px; background:#222;"></div>
+        <div>
+          <div style="font-size:9px; letter-spacing:0.14em; color:#555; text-transform:uppercase; margin-bottom:4px;">Base</div>
+          <div style="font-size:12px; color:#b8a98a;">Sandalwood · Vetiver</div>
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:1.75rem;">
+        <div style="font-size:32px; font-weight:300; color:#f5f0e8;">$298</div>
+        <div style="font-size:13px; color:#555; text-decoration:line-through;">$420</div>
+        <div style="font-size:11px; background:#b8a98a; color:#0d0d0d; padding:3px 10px; letter-spacing:0.08em; font-weight:500;">-29%</div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="#" class="btn-primary" style="flex:1; text-align:center;">Add to cart</a>
+        <a href="#" class="btn-outline" style="padding:14px 18px;">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#f5f0e8;fill:none;stroke-width:1.5;vertical-align:middle;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+      </div>
+
+      <div style="margin-top:1.25rem; font-size:11px; color:#444; display:flex; align-items:center; gap:6px;">
+        <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#b8a98a;fill:none;stroke-width:1.5;"><polyline points="20 6 9 17 4 12"/></svg>
+        In stock · Ships within 24 hours
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const bottle = document.getElementById('featured-bottle');
+  if(!bottle) return;
+  let dragging = false, startX = 0, rotY = 0, curRot = 0;
+  let animFrame;
+
+  bottle.addEventListener('mousedown', function(e){
+    dragging = true;
+    startX = e.clientX;
+    curRot = rotY;
+    bottle.style.cursor = 'grabbing';
+    cancelAnimationFrame(animFrame);
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', function(e){
+    if(!dragging) return;
+    const dx = e.clientX - startX;
+    rotY = curRot + dx * 0.6;
+    const clamp = Math.max(-55, Math.min(55, rotY));
+    const skewVal = clamp * 0.12;
+    bottle.style.transform = 'rotateY('+clamp+'deg) skewY('+skewVal+'deg)';
+    bottle.style.filter = 'drop-shadow(0 0 '+(40 + Math.abs(clamp)*0.3)+'px rgba(184,169,138,'+(0.12+Math.abs(clamp)*0.003)+'))';
+  });
+
+  document.addEventListener('mouseup', function(){
+    if(!dragging) return;
+    dragging = false;
+    bottle.style.cursor = 'grab';
+    const target = 0;
+    let current = rotY;
+    function ease(){
+      current += (target - current) * 0.08;
+      const clamp = Math.max(-55, Math.min(55, current));
+      bottle.style.transform = 'rotateY('+clamp+'deg) skewY('+(clamp*0.12)+'deg)';
+      if(Math.abs(current - target) > 0.2){
+        animFrame = requestAnimationFrame(ease);
+      } else {
+        bottle.style.transform = '';
+        bottle.style.filter = '';
+        rotY = 0;
+      }
+    }
+    ease();
+  });
+
+  bottle.addEventListener('touchstart', function(e){
+    dragging = true;
+    startX = e.touches[0].clientX;
+    curRot = rotY;
+    cancelAnimationFrame(animFrame);
+  }, {passive:true});
+
+  document.addEventListener('touchmove', function(e){
+    if(!dragging) return;
+    const dx = e.touches[0].clientX - startX;
+    rotY = curRot + dx * 0.6;
+    const clamp = Math.max(-55, Math.min(55, rotY));
+    bottle.style.transform = 'rotateY('+clamp+'deg) skewY('+(clamp*0.12)+'deg)';
+  }, {passive:true});
+
+  document.addEventListener('touchend', function(){
+    if(!dragging) return;
+    dragging = false;
+    const target = 0;
+    let current = rotY;
+    function ease(){
+      current += (target - current) * 0.08;
+      const clamp = Math.max(-55, Math.min(55, current));
+      bottle.style.transform = 'rotateY('+clamp+'deg) skewY('+(clamp*0.12)+'deg)';
+      if(Math.abs(current - target) > 0.2){
+        animFrame = requestAnimationFrame(ease);
+      } else {
+        bottle.style.transform = '';
+        rotY = 0;
+      }
+    }
+    ease();
+  });
+})();
+</script>
+
+<!-- TRY BEFORE BUY -->
+<section id="try" style="background:#0d0d0d; padding: 4rem 2.5rem;">
+  <div class="try-banner">
+    <div class="try-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
+    </div>
+    <div class="try-text">
+      <h3>Try before you buy</h3>
+      <p>Order a decant sample of any fragrance in our collection. Experience it on your skin before committing to a full bottle.</p>
+    </div>
+    <div class="try-cta">
+      <a href="#" class="btn-primary">Explore samples</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-section" style="padding: 5rem 2.5rem;">
+  <div class="section-header" style="max-width:1100px; margin:0 auto 1.5rem;">
+    <div>
+      <div class="section-label">Featured</div>
+      <div class="section-title">Super specials</div>
+    </div>
+    <a href="#" class="view-all">View all</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-img-inner">
+          <svg viewBox="0 0 60 80"><rect x="20" y="10" width="20" height="50" rx="3"/><rect x="15" y="55" width="30" height="10" rx="2"/><rect x="24" y="5" width="12" height="8" rx="1"/></svg>
+        </div>
+        <div class="product-tag">Sale</div>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Dolce & Gabbana</div>
+        <div class="product-name">Dolce Rose EDT 2.5oz Tester</div>
+        <div>
+          <span class="product-price">$31.99</span>
+          <span class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-img-inner">
+          <svg viewBox="0 0 60 80"><rect x="18" y="8" width="24" height="55" rx="4"/><rect x="13" y="58" width="34" height="8" rx="2"/><rect x="25" y="3" width="10" height="7" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Dolce & Gabbana</div>
+        <div class="product-name">Dolce Violet EDT 2.5oz Tester</div>
+        <div>
+          <span class="product-price">$28.99</span>
+          <span class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-img-inner">
+          <svg viewBox="0 0 60 80"><ellipse cx="30" cy="45" rx="18" ry="22"/><rect x="24" y="20" width="12" height="20" rx="2"/><rect x="26" y="15" width="8" height="8" rx="1"/></svg>
+        </div>
+        <div class="product-tag">Tester</div>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Joop!</div>
+        <div class="product-name">Joop! Homme EDT 4.2oz</div>
+        <div>
+          <span class="product-price">$21.99</span>
+          <span class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#111">
+        <div class="product-img-inner">
+          <svg viewBox="0 0 60 80" style="opacity:0.8"><rect x="15" y="12" width="30" height="48" rx="2"/><rect x="22" y="6" width="16" height="8" rx="1"/><line x1="15" y1="32" x2="45" y2="32" stroke-width="0.5"/></svg>
+        </div>
+        <div class="product-tag">Bestseller</div>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Tom Ford</div>
+        <div class="product-name">Fucking Fabulous EDP</div>
+        <div>
+          <span class="product-price">$415.00</span>
+          <span class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-img-inner">
+          <svg viewBox="0 0 60 80"><rect x="17" y="10" width="26" height="52" rx="5"/><rect x="14" y="57" width="32" height="8" rx="2"/><circle cx="30" cy="35" r="8" stroke-width="0.5"/></svg>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Bond No. 9</div>
+        <div class="product-name">Bleecker Street EDP 3.3oz</div>
+        <div>
+          <span class="product-price">$300.00</span>
+          <span class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-img-inner">
+          <svg viewBox="0 0 60 80"><rect x="20" y="8" width="20" height="55" rx="3"/><rect x="16" y="58" width="28" height="8" rx="2"/><path d="M20 25 Q30 18 40 25" stroke-width="0.5" fill="none"/></svg>
+        </div>
+        <div class="product-tag">New</div>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Kilian</div>
+        <div class="product-name">Love Don't Be Shy EDP</div>
+        <div>
+          <span class="product-price">$129.99</span>
+          <span class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-img-inner">
+          <svg viewBox="0 0 60 80"><ellipse cx="30" cy="42" rx="20" ry="25"/><rect x="25" y="15" width="10" height="18" rx="2"/></svg>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Byredo</div>
+        <div class="product-name">Bal D'Afrique Travel Spray</div>
+        <div>
+          <span class="product-price">$265.00</span>
+          <span class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#0f0f0f">
+        <div class="product-img-inner">
+          <svg viewBox="0 0 60 80"><rect x="16" y="10" width="28" height="50" rx="2"/><rect x="22" y="5" width="16" height="7" rx="1"/><line x1="16" y1="28" x2="44" y2="28" stroke-width="0.3"/><line x1="16" y1="38" x2="44" y2="38" stroke-width="0.3"/></svg>
+        </div>
+        <div class="product-tag">Bestseller</div>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Creed</div>
+        <div class="product-name">Aventus EDP — Decanted</div>
+        <div>
+          <span class="product-price">from $114.99</span>
+          <span class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands-section" style="padding: 3.5rem 2.5rem; text-align:center;">
+  <div class="section-label" style="margin-bottom:1.25rem;">Shop by brand</div>
+  <div class="brands-grid" style="justify-content:center;">
+    <div class="brand-chip">Tom Ford</div>
+    <div class="brand-chip">Bond No. 9</div>
+    <div class="brand-chip">Byredo</div>
+    <div class="brand-chip">Creed</div>
+    <div class="brand-chip">Maison F. Kurkdjian</div>
+    <div class="brand-chip">Cartier</div>
+    <div class="brand-chip">Guerlain</div>
+    <div class="brand-chip">Kilian</div>
+    <div class="brand-chip">Dolce & Gabbana</div>
+    <div class="brand-chip">Parfums de Marly</div>
+    <div class="brand-chip">Joop!</div>
+    <div class="brand-chip">Carolina Herrera</div>
+  </div>
+</section>
+
+<!-- VINTAGE -->
+<section class="vintage-section">
+  <div class="vintage-banner">
+    <div>
+      <div class="section-label">Rare finds</div>
+      <h2>Vintage collection</h2>
+      <p>Discontinued and hard-to-find fragrances. Authenticated and carefully sourced.</p>
+      <a href="#" class="btn-outline">Browse vintage</a>
+    </div>
+    <div class="vintage-items">
+      <div class="vintage-item">
+        <div>
+          <div class="product-name">L'Instant de Guerlain EDP 80ml</div>
+          <div class="vintage-item-brand">Guerlain</div>
+        </div>
+        <div class="vintage-item-price">$279.99</div>
+      </div>
+      <div class="vintage-item">
+        <div>
+          <div class="product-name">L'Envol de Cartier EDP 100ml</div>
+          <div class="vintage-item-brand">Cartier</div>
+        </div>
+        <div class="vintage-item-price">$129.99</div>
+      </div>
+      <div class="vintage-item">
+        <div>
+          <div class="product-name">Declaration EDT 100ml</div>
+          <div class="vintage-item-brand">Cartier</div>
+        </div>
+        <div class="vintage-item-price">$99.99</div>
+      </div>
+      <div class="vintage-item">
+        <div>
+          <div class="product-name">So Pretty EDT 50ml</div>
+          <div class="vintage-item-brand">Cartier</div>
+        </div>
+        <div class="vintage-item-price">$274.99</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" style="padding: 4rem 2.5rem;">
+  <div class="location-inner">
+    <div class="section-label" style="margin-bottom:0.5rem;">Visit us</div>
+    <h2>Come smell in person</h2>
+    <p>Our Aventura showroom carries hundreds of fragrances you can test before you buy — no appointment needed.</p>
+    <a href="https://maps.google.com/?q=16143+Biscayne+Blvd+Aventura+FL+33160" class="location-address" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      16143 Biscayne Blvd, Aventura, FL 33160
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Vision<span>Scents</span></div>
+    <p class="footer-tagline">Authentic luxury fragrances at honest prices. Serving fragrance lovers since 2005.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Shop</h4>
+    <ul>
+      <li><a href="#">Perfume</a></li>
+      <li><a href="#">Cologne</a></li>
+      <li><a href="#">Gift sets</a></li>
+      <li><a href="#">Skincare</a></li>
+      <li><a href="#">Vintage collection</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Info</h4>
+    <ul>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Authenticity guarantee</a></li>
+      <li><a href="#">Shipping policy</a></li>
+      <li><a href="#">Returns</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Try before buy</h4>
+    <ul>
+      <li><a href="#">How it works</a></li>
+      <li><a href="#">Sample vials</a></li>
+      <li><a href="#">Decants</a></li>
+      <li><a href="#">Gift cards</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 VisionScents. All rights reserved.</p>
+  <p>Aventura, FL 33160 · Free shipping on all orders</p>
+</div>
+
+</body>
+</html>
